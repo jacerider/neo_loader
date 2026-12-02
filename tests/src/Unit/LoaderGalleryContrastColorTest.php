@@ -64,7 +64,7 @@ final class LoaderGalleryContrastColorTest extends UnitTestCase {
    * Tests that each tile wraps its loader in a container carrying a colour.
    */
   public function testWrapsEachTilesLoaderInOneContainerCarryingAnInlineColour(): void {
-    foreach ($this->tileContainers('base-900') as $id => $container) {
+    foreach ($this->tileContainers('neutral-900') as $id => $container) {
       $this->assertSame(
         'container',
         $container['#type'] ?? NULL,
@@ -133,7 +133,7 @@ final class LoaderGalleryContrastColorTest extends UnitTestCase {
    * Tests that it puts no class beginning 'text-' on any tile's container.
    */
   public function testPutsNoClassBeginningTextOnAnyTilesLoaderContainer(): void {
-    foreach ($this->tileContainers('base-900') as $id => $container) {
+    foreach ($this->tileContainers('neutral-900') as $id => $container) {
       foreach ($this->ownStrings($container) as $property => $value) {
         $this->assertStringNotContainsString(
           'text-',
@@ -172,7 +172,7 @@ final class LoaderGalleryContrastColorTest extends UnitTestCase {
    * own surface rather than against a loader chip.
    */
   public function testDeclaresNoColourOnTheGalleryItself(): void {
-    $gallery = $this->gallery('base-900');
+    $gallery = $this->gallery('neutral-900');
 
     $this->assertArrayNotHasKey(
       'style',
@@ -193,7 +193,7 @@ final class LoaderGalleryContrastColorTest extends UnitTestCase {
    */
   public static function colorValues(): array {
     return [
-      'base-900' => ['base-900'],
+      'neutral-900' => ['neutral-900'],
       'primary-500' => ['primary-500'],
       'secondary-50' => ['secondary-50'],
     ];

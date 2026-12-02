@@ -166,7 +166,7 @@ when the admin-paths setting is on. It is the one question the page-attachment p
 settings beyond reading their values. _Avoid:_ "the admin check", "route access", "is applicable".
 
 **Loader colour** — the value of the `color` setting: a pallet id and a shade joined by a dash,
-as the `neo_color` element stores it (`base-900` is the shipped default). It names the loader's
+as the `neo_color` element stores it (`neutral-900` is the shipped default). It names the loader's
 own background; the colour its shapes are painted in is the **loader contrast colour**, derived
 from it. _Avoid:_ "the color setting" for the value, "the pallet", "the loader color name".
 

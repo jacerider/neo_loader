@@ -306,7 +306,7 @@ final class LoaderTestButtonSubmitTest extends UnitTestCase {
 
     $settings = $this->buildLoaderSettings([
       'loader' => 'circle',
-      'color' => 'base-content',
+      'color' => 'neutral-content',
       'hide_ajax_message' => FALSE,
       'always_fullscreen' => FALSE,
       'show_admin_paths' => TRUE,

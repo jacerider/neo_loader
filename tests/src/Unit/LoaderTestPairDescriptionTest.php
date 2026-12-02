@@ -110,7 +110,7 @@ final class LoaderTestPairDescriptionTest extends UnitTestCase {
 
     $settings = $this->buildLoaderSettings([
       'loader' => 'circle',
-      'color' => 'base-content',
+      'color' => 'neutral-content',
       'hide_ajax_message' => FALSE,
       'always_fullscreen' => $always_fullscreen,
       'show_admin_paths' => TRUE,

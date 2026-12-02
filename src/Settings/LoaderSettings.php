@@ -180,13 +180,13 @@ final class LoaderSettings extends SettingsBase {
       'cursor-pointer',
       'rounded-xl',
       'border',
-      'border-base-200',
+      'border-neutral-200',
       // A surface of its own, one step off the form's. The chips are dark
       // plates and a tile that is the same colour as the page leaves them
       // floating on it rather than sitting on a card.
-      'bg-base-50',
+      'bg-neutral-50',
       'transition',
-      'hover:border-base-300',
+      'hover:border-neutral-300',
       'hover:shadow-md',
       // The current choice is drawn from the checked state of the tile's own
       // input, so showing it involves no JavaScript at all. The ring is one

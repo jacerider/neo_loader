@@ -59,8 +59,8 @@ final class LoaderPreprocessTest extends LoaderKernelTestBase {
       $unset['content']['#attached']['library'],
     );
     $this->assertSame(
-      '--loader-bg: rgb(var(--color-base-900)); '
-      . '--loader-text: rgb(var(--color-base-900-content));',
+      '--loader-bg: rgb(var(--color-neutral-900)); '
+      . '--loader-text: rgb(var(--color-neutral-900-content));',
       $unset['attributes']['style'],
     );
 

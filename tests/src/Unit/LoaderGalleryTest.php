@@ -321,7 +321,7 @@ final class LoaderGalleryTest extends UnitTestCase {
 
     $settings = $this->buildLoaderSettings($values + [
       'loader' => array_key_first($options),
-      'color' => 'base-900',
+      'color' => 'neutral-900',
       'hide_ajax_message' => FALSE,
       'always_fullscreen' => FALSE,
       'show_admin_paths' => TRUE,
