@@ -176,6 +176,13 @@
      * that exists and is being kept, not an absent one, and routing it through
      * the fallthrough would put it on the path meant for a site with no loader
      * markup at all.
+     *
+     * Every path returns core's promise, which settles once the response's
+     * commands have run, its stylesheets and scripts loaded first. Core waits
+     * on it before it clears `ajaxing` and fires `ajaxComplete`; without it
+     * both happen while the new content is still on its way.
+     *
+     * @return {Promise} Core's promise for the response's commands.
      */
     Drupal.Ajax.prototype.successOriginal = Drupal.Ajax.prototype.success;
     Drupal.Ajax.prototype.success = function (response, status) {
@@ -188,20 +195,19 @@
       // stays with the overlay and leaves with it, at dismissal.
       if (overlay && Drupal.behaviors.neoLoader.isHeld(overlay)) {
         this.progress.element = null;
-        Drupal.Ajax.prototype.successOriginal.call(this, response, status);
-        return;
+        return Drupal.Ajax.prototype.successOriginal.call(this, response, status);
       }
+      // hide() invokes its callback before it returns.
+      let commands;
       const callback = function () {
         if (_this.progress.element) {
           _this.progress.element = null;
         }
         $('body').removeClass('ajax-loading');
-        Drupal.Ajax.prototype.successOriginal.call(_this, response, status);
+        commands = Drupal.Ajax.prototype.successOriginal.call(_this, response, status);
       }
       const element = overlay ? Drupal.behaviors.neoLoader.hide(callback, overlay) : null;
-      if (!element) {
-        Drupal.Ajax.prototype.successOriginal.call(this, response, status);
-      }
+      return element ? commands : Drupal.Ajax.prototype.successOriginal.call(this, response, status);
     };
   };
 
